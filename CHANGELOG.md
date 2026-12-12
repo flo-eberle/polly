@@ -10,6 +10,16 @@ turns that section into a version heading.
 
 ## [Unreleased]
 
+### Changed
+- The privacy policy (`privacy.html`) now describes Polly and names its
+  maintainer as contact. It lists what the app sends where: weather and place
+  search to Open-Meteo or OpenWeatherMap, records and site plan images to the
+  backend once sync is set up, and the access token only to that backend.
+
+### Removed
+- The "Support Gardener" donation section in Settings and the repository's
+  funding link to the upstream author.
+
 ## [0.3.0] - 2026-11-26
 
 Ready for a public instance: the app sends the backend's access token, and

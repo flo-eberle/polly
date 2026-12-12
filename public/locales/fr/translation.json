@@ -1092,8 +1092,6 @@
     "backendUrl": "URL du serveur",
     "backendHint": "Laissez vide pour garder les données sur cet appareil.",
     "saved": "Enregistré",
-    "coffeeTitle": "Soutenir Gardener",
-    "coffeeDesc": "Open source et gratuit",
     "autosave": "Les modifications sont enregistrées automatiquement.",
     "appearance": "Apparence",
     "appearanceDesc": "Langue et thème de couleurs",
@@ -1108,8 +1106,6 @@
     "alertsDesc": "Quelles alertes apparaissent dans Aujourd’hui et Météo",
     "backendDesc": "Uniquement avec votre propre serveur (Docker)",
     "dataDesc": "Sauvegarder, restaurer et exporter",
-    "coffeeText": "Si l’appli vous aide, le développeur apprécie un café.",
-    "coffeeButton": "Offrir un café",
     "danger": {
       "title": "Zone de danger",
       "desc": "Cette action est irréversible.",

@@ -1059,8 +1059,6 @@
     "backendUrl": "Backend URL",
     "backendHint": "Leave empty to keep data on this device only.",
     "saved": "Saved",
-    "coffeeTitle": "Support Gardener",
-    "coffeeDesc": "Open source and free",
     "autosave": "Changes are saved automatically.",
     "appearance": "Appearance",
     "appearanceDesc": "Language and colour scheme",
@@ -1075,8 +1073,6 @@
     "alertsDesc": "Which warnings appear on Today and in Weather",
     "backendDesc": "Only with your own server (Docker)",
     "dataDesc": "Back up, restore and export",
-    "coffeeText": "If the app helps you, the developer appreciates a coffee.",
-    "coffeeButton": "Buy a coffee",
     "danger": {
       "title": "Danger zone",
       "desc": "This cannot be undone.",
