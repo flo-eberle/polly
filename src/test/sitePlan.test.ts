@@ -267,7 +267,7 @@ describe("blob sync with the backend", () => {
     const cache = new Map<string, Blob>();
     const local = { get: async (id: string) => cache.get(id) ?? null, put: async (id: string, b: Blob) => { cache.set(id, b); } };
     let downloads = 0;
-    const fetchFn = (async () => { downloads += 1; return respond(200, new Blob(["img"], { type: "image/png" })); }) as typeof fetch;
+    const fetchFn = (async () => { downloads += 1; return new Response("img", { status: 200, headers: { "content-type": "image/png" } }); }) as typeof fetch;
 
     expect(await loadBlob("a", { url: "http://b", fetch: fetchFn }, local)).not.toBeNull();
     expect(await loadBlob("a", { url: "http://b", fetch: fetchFn }, local)).not.toBeNull();

@@ -5,7 +5,15 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    # Capacitor majors are a deliberate migration, not a routine bump.
+    ignore:
+      - dependency-name: "@capacitor/*"
+        update-types: ["version-update:semver-major"]
     groups:
+      # First matching group wins: keep all Capacitor packages (dependencies
+      # and devDependencies) in one PR so their versions never diverge.
+      capacitor:
+        patterns: ["@capacitor/*"]
       production:
         dependency-type: production
       development:
