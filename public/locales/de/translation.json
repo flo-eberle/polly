@@ -1059,8 +1059,6 @@
     "backendUrl": "Backend-URL",
     "backendHint": "Leer lassen, um nur lokal zu speichern.",
     "saved": "Gespeichert",
-    "coffeeTitle": "Gardener unterstützen",
-    "coffeeDesc": "Open Source und kostenlos",
     "autosave": "Änderungen werden sofort gespeichert.",
     "appearance": "Darstellung",
     "appearanceDesc": "Sprache und Farbschema dieser App",
@@ -1075,8 +1073,6 @@
     "alertsDesc": "Welche Warnungen auf Heute und im Wetter erscheinen",
     "backendDesc": "Nur mit eigenem Server (Docker)",
     "dataDesc": "Sichern, wiederherstellen und exportieren",
-    "coffeeText": "Wenn dir die App hilft, freut sich der Entwickler über einen Kaffee.",
-    "coffeeButton": "Kaffee spendieren",
     "danger": {
       "title": "Gefahrenbereich",
       "desc": "Diese Aktion lässt sich nicht rückgängig machen.",

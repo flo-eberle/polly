@@ -79,7 +79,7 @@ allow that origin in CORS. Plain `http://` backends work on Android only when
    per language, 512×512 icon, 1024×500 feature graphic.
 6. Data safety form: "No data collected, no data shared" — everything stays on
    the device (optional weather requests go to OpenWeatherMap with the user's own key).
-7. Privacy policy URL: `https://mniedermaier.github.io/gardener/privacy.html`.
+7. Privacy policy URL: `https://polly.florianeberle.com/privacy.html`.
 
 ### Apple App Store (99 USD / year)
 
@@ -96,7 +96,7 @@ allow that origin in CORS. Plain `http://` backends work on Android only when
 
 - Age rating: everyone.
 - Export compliance: uses only standard HTTPS → "no" to custom encryption.
-- Keep the PWA at `mniedermaier.github.io/gardener` as the web entry; the stores
+- Keep the PWA at `polly.florianeberle.com` as the web entry; the stores
   are additional channels, not replacements.
 
 ## Known limits

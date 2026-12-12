@@ -1092,8 +1092,6 @@
     "backendUrl": "URL del servidor",
     "backendHint": "Déjalo vacío para guardar solo en este dispositivo.",
     "saved": "Guardado",
-    "coffeeTitle": "Apoyar Gardener",
-    "coffeeDesc": "Código abierto y gratuito",
     "autosave": "Los cambios se guardan automáticamente.",
     "appearance": "Apariencia",
     "appearanceDesc": "Idioma y esquema de colores",
@@ -1108,8 +1106,6 @@
     "alertsDesc": "Qué avisos aparecen en Hoy y en Tiempo",
     "backendDesc": "Solo con servidor propio (Docker)",
     "dataDesc": "Copia, restauración y exportación",
-    "coffeeText": "Si la app te ayuda, el desarrollador agradecerá un café.",
-    "coffeeButton": "Invitar a un café",
     "danger": {
       "title": "Zona de peligro",
       "desc": "Esta acción no se puede deshacer.",
