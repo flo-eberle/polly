@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Check, ChevronRight, CloudOff, Coffee, ExternalLink, Loader2, MapPin, RefreshCw, Sun, Moon, Monitor, Trash2, Sparkles, TriangleAlert } from "lucide-react";
-import { Capacitor } from "@capacitor/core";
+import { Check, ChevronRight, CloudOff, ExternalLink, Loader2, MapPin, RefreshCw, Sun, Moon, Monitor, Trash2, Sparkles, TriangleAlert } from "lucide-react";
 import { useStore } from "@/store";
 import { useShallow } from "zustand/react/shallow";
 import { applyTheme } from "@/lib/theme";
@@ -178,10 +177,6 @@ export function SettingsPage() {
 
   const showSync = useBackendAvailable(store.backendUrl);
   const syncStatus = useSyncStatus();
-  // App Store rule 3.1.1: no external tip links in the iOS app.
-  // External tips are not allowed in the store apps (App Store 3.1.1, Play payments
-  // policy): the coffee link only shows on the web.
-  const showCoffee = !Capacitor.isNativePlatform();
   // A rejected or unreachable key needs the user; otherwise the key field stays folded away.
   const keyProblem = configuredProvider === "openweathermap" && (keyStatus === "auth" || keyStatus === "unavailable");
 
@@ -407,22 +402,6 @@ export function SettingsPage() {
         <Section id="settings-data" title={t("dataManagement.title")} description={t("settings.dataDesc")}>
           <DataManagement />
         </Section>
-
-        {showCoffee && <Section id="settings-support" title={t("settings.coffeeTitle")} description={t("settings.coffeeDesc")}>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-gray-600 dark:text-gray-400">{t("settings.coffeeText")}</p>
-            <a
-              href="https://buymeacoffee.com/mniedermaier"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 text-sm font-medium text-gray-800 shadow-xs hover:bg-gray-50 sm:min-h-10 dark:border-white/15 dark:bg-white/5 dark:text-gray-100 dark:hover:bg-white/10"
-            >
-              <Coffee size={16} aria-hidden="true" className="text-earth-600 dark:text-earth-300" />
-              {t("settings.coffeeButton")}
-              <ExternalLink size={14} aria-hidden="true" className="text-gray-500" />
-            </a>
-          </div>
-        </Section>}
 
         <Section id="settings-about" title={t("settings.aboutTitle")} description={t("settings.aboutDesc")}>
           <dl className="divide-y divide-gray-100 text-sm dark:divide-white/5">

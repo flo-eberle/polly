@@ -77,9 +77,24 @@ allow that origin in CORS. Plain `http://` backends work on Android only when
 4. Upload `app/build/outputs/bundle/release/app-release.aab`.
 5. Listing: title, short + full description in DE/EN/ES/FR, 2–8 phone screenshots
    per language, 512×512 icon, 1024×500 feature graphic.
-6. Data safety form: "No data collected, no data shared" — everything stays on
-   the device (optional weather requests go to OpenWeatherMap with the user's own key).
-7. Privacy policy URL: `https://mniedermaier.github.io/gardener/privacy.html`.
+6. Data safety form (must match `public/privacy.html`):
+   - **Location → Approximate location: collected, not shared.** The weather
+     location's coordinates (rounded to about 100 m) go to Open-Meteo
+     (`api.open-meteo.com`), or to OpenWeatherMap only when the user enters an
+     own API key. Purpose: App functionality. Optional, not linked to the
+     user's identity, encrypted in transit. Place search sends the typed text
+     to `geocoding-api.open-meteo.com`.
+   - **App activity / user content → Other user-generated content and Photos:
+     collected only when backend sync is enabled.** Records (gardens, tasks,
+     journal, livestock, expenses …) and site plan background images go to the
+     backend URL the user configures. Purpose: App functionality. Optional,
+     encrypted in transit when the backend uses HTTPS, deletable by the user.
+     Journal photos are not synced.
+   - The access token for the backend is stored on the device and sent only to
+     that backend; it is not an account credential of ours.
+   - Nothing else: no analytics, no accounts, no ads, no data shared with third
+     parties for their own purposes.
+7. Privacy policy URL: `https://polly.florianeberle.com/privacy.html`.
 
 ### Apple App Store (99 USD / year)
 
@@ -88,15 +103,23 @@ allow that origin in CORS. Plain `http://` backends work on Android only when
 2. `npm run cap:ios`, set the Team in Signing & Capabilities, bump version/build.
 3. Product → Archive → Distribute to App Store Connect.
 4. Screenshots for 6.7" and 6.5" iPhones (iPad only if the iPad checkbox is on).
-5. App Privacy: "Data Not Collected". Privacy policy URL as above.
-6. Review notes: the app has no login; mention that all data is local and that
-   the weather feature needs a user-supplied OpenWeatherMap key.
+5. App Privacy (same facts as the Play form above), privacy policy URL as above:
+   - **Location → Coarse Location**, used for App Functionality, not linked
+     to the user, not used for tracking.
+   - **User Content → Photos or Videos and Other User Content**, only when
+     backend sync is enabled: App Functionality, not linked to the user, not
+     used for tracking.
+   - No other data types; no tracking, no analytics, no advertising.
+6. Review notes: the app has no login or account. Data is stored on the
+   device; weather and place search use Open-Meteo without a key
+   (OpenWeatherMap only with a user-supplied key); backend sync is optional and
+   goes to a server the user configures.
 
 ### Both
 
 - Age rating: everyone.
 - Export compliance: uses only standard HTTPS → "no" to custom encryption.
-- Keep the PWA at `mniedermaier.github.io/gardener` as the web entry; the stores
+- Keep the PWA at `polly.florianeberle.com` as the web entry; the stores
   are additional channels, not replacements.
 
 ## Known limits
