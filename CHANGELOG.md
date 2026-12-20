@@ -11,6 +11,10 @@ turns that section into a version heading.
 ## [Unreleased]
 
 ### Changed
+- Hedges on the site plan look like plants: a green band with a soft,
+  scalloped outline and a leafy texture instead of a thin green line, so they
+  stand apart from walls and fences at a glance. New hedges start 0.8 m wide
+  (was 1 m); existing hedges keep their width.
 - The privacy policy (`privacy.html`) now describes Polly and names its
   maintainer as contact. It lists what the app sends where: weather and place
   search to Open-Meteo or OpenWeatherMap, records and site plan images to the

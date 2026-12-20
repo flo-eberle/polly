@@ -110,7 +110,7 @@ test.describe("site plan", () => {
   });
 });
 
-type Shape = { type: string; cx?: number; cy?: number; r?: number; w?: number; h?: number; points?: number[] };
+type Shape = { type: string; cx?: number; cy?: number; r?: number; w?: number; h?: number; points?: number[]; width?: number };
 type Element = { id: string; kind: string; layer: string; shape: Shape };
 
 async function siteElements(page: Page): Promise<Element[]> {
@@ -180,6 +180,7 @@ test.describe("site plan drawing", () => {
     expect(els.map((e) => e.kind)).toEqual(["building", "surface", "tree", "hedge"]);
     expect(els[2].shape.r).toBeCloseTo(4, 0);
     expect(els[3].shape.points).toHaveLength(6);
+    expect(els[3].shape.width).toBe(0.8);
 
     // Back to selecting; move the building and undo/redo the move.
     await page.keyboard.press("Escape");

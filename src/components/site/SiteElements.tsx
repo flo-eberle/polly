@@ -1,10 +1,37 @@
 import { memo, useState } from "react";
-import { Circle, Line, Rect, Text } from "react-konva";
+import { Circle, Line, Rect, Shape, Text } from "react-konva";
 import type Konva from "konva";
 import type { KonvaEventObject } from "konva/lib/Node";
 import type { SiteElement, SiteShape } from "@/types/site";
-import { edgeMidpoints, insertVertex, moveVertex, removeVertex, shapeBounds, toPoints, translateShape } from "@/lib/siteShapes";
+import { edgeMidpoints, insertVertex, moveVertex, pointsAlong, removeVertex, shapeBounds, toPoints, translateShape } from "@/lib/siteShapes";
+import type { Point } from "@/lib/siteGeometry";
 import { resolvedType } from "./elementTypes";
+
+/** Leaf highlights on scalloped lines (hedges): light and dark tufts on the fill. */
+const LEAF_LIGHT = "rgba(255,255,255,0.16)";
+const LEAF_DARK = "rgba(20,60,30,0.22)";
+
+/** Tufts at irregular but stable spots (golden-angle steps), so the band does not look like a chain of beads. */
+function leafTufts(blobs: Point[], r: number) {
+  const light: (Point & { r: number })[] = [];
+  const dark: (Point & { r: number })[] = [];
+  blobs.forEach((b, i) => {
+    const a = i * 2.39996;
+    const d = r * (0.25 + 0.2 * ((i * 7) % 5) / 4);
+    light.push({ x: b.x + Math.cos(a) * d, y: b.y + Math.sin(a) * d, r: r * (0.24 + 0.08 * ((i * 3) % 4) / 3) });
+    if (i % 3 !== 1) dark.push({ x: b.x - Math.cos(a + 0.9) * d, y: b.y - Math.sin(a + 0.9) * d, r: r * 0.22 });
+  });
+  return { light, dark };
+}
+
+function blobPath(ctx: Konva.Context, blobs: Point[], r: number) {
+  ctx.beginPath();
+  for (const b of blobs) {
+    ctx.moveTo(b.x + r, b.y);
+    ctx.arc(b.x, b.y, r, 0, Math.PI * 2, false);
+  }
+  ctx.closePath();
+}
 
 /** Selection colour (sky-500): distinct from every element fill. */
 export const SELECT_COLOR = "#0ea5e9";
@@ -129,12 +156,60 @@ export const ElementNode = memo(function ElementNode({ element, scale, selected,
       );
     case "polyline": {
       // Never thinner than its outline width on screen, so a fence stays visible when zoomed out.
-      const width = Math.max(shape.width, px(style.strokeWidthPx * 1.5));
+      const width = Math.max(shape.width, px(style.strokeWidthPx * (style.scalloped ? 4 : 1.5)));
+      const onDragEnd = (e: KonvaEventObject<DragEvent>) => {
+        const node = e.target;
+        const dx = node.x();
+        const dy = node.y();
+        node.position({ x: 0, y: 0 });
+        onShapeChange(element.id, translateShape(shape, dx, dy));
+      };
+      const halo = selected && (
+        <Line points={shape.points} stroke={SELECT_COLOR} strokeWidth={width + px(4)} lineCap="round" lineJoin="round" listening={false} />
+      );
+      if (style.scalloped) {
+        // Overlapping blobs along the line: their union is a band with a scalloped edge.
+        // The outline is stroked first and the fill drawn over it, so only its outer half shows.
+        const r = width / 2;
+        const blobs = pointsAlong(shape.points, r);
+        const leaves = leafTufts(blobs, r);
+        const hitR = Math.max(r, px(6));
+        return (
+          <>
+            {halo}
+            <Shape
+              {...common}
+              fill={style.fill}
+              stroke={baseStroke}
+              strokeWidth={outline * 2}
+              dash={dash}
+              fillAfterStrokeEnabled
+              sceneFunc={(ctx, node) => {
+                blobPath(ctx, blobs, r);
+                ctx.fillStrokeShape(node);
+                // Leaf texture: lighter and darker tufts scattered over the band.
+                for (const [tufts, color] of [[leaves.light, LEAF_LIGHT], [leaves.dark, LEAF_DARK]] as const) {
+                  ctx.beginPath();
+                  for (const c of tufts) {
+                    ctx.moveTo(c.x + c.r, c.y);
+                    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2, false);
+                  }
+                  ctx.setAttr("fillStyle", color);
+                  ctx.fill();
+                }
+              }}
+              hitFunc={(ctx, node) => {
+                blobPath(ctx, blobs, hitR);
+                ctx.fillStrokeShape(node);
+              }}
+              onDragEnd={onDragEnd}
+            />
+          </>
+        );
+      }
       return (
         <>
-          {selected && (
-            <Line points={shape.points} stroke={SELECT_COLOR} strokeWidth={width + px(4)} lineCap="round" lineJoin="round" listening={false} />
-          )}
+          {halo}
           <Line
             {...common}
             points={shape.points}
@@ -144,13 +219,7 @@ export const ElementNode = memo(function ElementNode({ element, scale, selected,
             dash={dash}
             lineCap={dash ? "butt" : "round"}
             lineJoin="round"
-            onDragEnd={(e) => {
-              const node = e.target;
-              const dx = node.x();
-              const dy = node.y();
-              node.position({ x: 0, y: 0 });
-              onShapeChange(element.id, translateShape(shape, dx, dy));
-            }}
+            onDragEnd={onDragEnd}
           />
         </>
       );

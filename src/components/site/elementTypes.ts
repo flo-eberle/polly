@@ -16,6 +16,11 @@ export interface ElementStyle {
   /** Outline width in screen pixels. */
   strokeWidthPx: number;
   dash?: number[];
+  /**
+   * Lines only: drawn as a filled band of overlapping round blobs with a soft
+   * scalloped outline instead of a plain stroke, so plants read as plants.
+   */
+  scalloped?: boolean;
 }
 
 /**
@@ -145,8 +150,8 @@ export const ELEMENT_TYPES: ElementType[] = [
     labelKey: "site.kinds.hedge",
     icon: Trees,
     shapes: ["polyline"],
-    style: { stroke: "rgba(63,125,78,0.7)", strokeWidthPx: 1 },
-    lineWidthM: 1,
+    style: { fill: "#6a9f4f", stroke: "#2f6b40", strokeWidthPx: 1.5, scalloped: true },
+    lineWidthM: 0.8,
     heightM: 2,
   },
   {
