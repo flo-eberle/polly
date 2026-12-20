@@ -49,6 +49,40 @@ export function pathLength(points: Point[], closed = false): number {
   return total;
 }
 
+/**
+ * Points at even steps along an open line, both ends included, so round
+ * blobs placed on them follow the line (the scalloped outline of a hedge).
+ * The step grows when the line would otherwise need more than `maxPoints`.
+ */
+export function pointsAlong(flat: number[], spacing: number, maxPoints = 1500): Point[] {
+  const points = toPoints(flat);
+  if (points.length === 0) return [];
+  const length = pathLength(points);
+  if (length === 0 || !(spacing > 0)) return [points[0]];
+  const steps = Math.min(Math.max(1, Math.ceil(length / spacing)), maxPoints - 1);
+  const step = length / steps;
+  const out: Point[] = [points[0]];
+  let segment = 0;
+  let segmentStart = 0;
+  for (let i = 1; i < steps; i++) {
+    const at = i * step;
+    let a = points[segment];
+    let b = points[segment + 1];
+    let len = Math.hypot(b.x - a.x, b.y - a.y);
+    while (segmentStart + len < at && segment < points.length - 2) {
+      segmentStart += len;
+      segment++;
+      a = points[segment];
+      b = points[segment + 1];
+      len = Math.hypot(b.x - a.x, b.y - a.y);
+    }
+    const t = len === 0 ? 0 : (at - segmentStart) / len;
+    out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+  }
+  out.push(points[points.length - 1]);
+  return out;
+}
+
 /** Area in m²; lines have none (null). */
 export function shapeArea(shape: SiteShape): number | null {
   switch (shape.type) {

@@ -23,6 +23,7 @@ import {
   insertVertex,
   moveVertex,
   pathLength,
+  pointsAlong,
   polygonArea,
   rectCorners,
   rectFromCorners,
@@ -220,6 +221,18 @@ describe("site plan in backup", () => {
     expect(useStore.getState().siteSettings.background?.imageId).toBe("own");
   });
 
+  it("round-trips a hedge unchanged through export and import", () => {
+    const width = resolvedType({ kind: "hedge" }).lineWidthM!;
+    useStore.getState().addSiteElement({ kind: "hedge", layer: "woody", name: "Liguster", shape: { type: "polyline", points: [0, 0, 6, 0, 6, 4], width } });
+    const before = useStore.getState().siteElements;
+    expect(before[0].shape).toEqual({ type: "polyline", points: [0, 0, 6, 0, 6, 4], width: 0.8 });
+
+    const exported = JSON.parse(JSON.stringify(buildExportData()));
+    useStore.setState({ siteElements: [] });
+    importAllData(exported, "overwrite");
+    expect(useStore.getState().siteElements).toEqual(before);
+  });
+
   it("falls back to defaults for backups without a site plan", () => {
     useStore.getState().setSiteBackground(BG);
     const exported = buildExportData();
@@ -315,6 +328,17 @@ describe("site shapes", () => {
     expect(edgeMidpoints(square, false)).toHaveLength(3);
   });
 
+  it("spaces points evenly along a line, ends and corners included", () => {
+    expect(pointsAlong([0, 0, 4, 0], 1)).toEqual([0, 1, 2, 3, 4].map((x) => ({ x, y: 0 })));
+    // Around a corner: the step is measured along the line.
+    expect(pointsAlong([0, 0, 2, 0, 2, 2], 1)).toEqual([{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 2, y: 0 }, { x: 2, y: 1 }, { x: 2, y: 2 }]);
+    // The step stretches to fit the length exactly and is capped for very long lines.
+    expect(pointsAlong([0, 0, 2.5, 0], 1)).toHaveLength(4);
+    expect(pointsAlong([0, 0, 1000, 0], 0.1, 50)).toHaveLength(50);
+    expect(pointsAlong([3, 3, 3, 3], 1)).toEqual([{ x: 3, y: 3 }]);
+    expect(pointsAlong([], 1)).toEqual([]);
+  });
+
   it("builds a rectangle from two corners in any order", () => {
     expect(rectFromCorners({ x: 4, y: 3 }, { x: 0, y: 1 })).toEqual({ type: "rect", cx: 2, cy: 2, w: 4, h: 2, rotationDeg: 0 });
   });
@@ -344,6 +368,12 @@ describe("element registry", () => {
     const fence = resolvedType({ kind: "fence" });
     expect(fence.style.dash).toEqual([6, 3]);
     expect(resolvedType({ kind: "building", variant: "greenhouse" }).heightM).toBe(2.5);
+    // The hedge is drawn like a wall but as a plant: filled, scalloped, 0.8 m wide by default.
+    const hedge = resolvedType({ kind: "hedge" });
+    expect(hedge.lineWidthM).toBe(0.8);
+    expect(hedge.style).toMatchObject({ scalloped: true, fill: expect.any(String) });
+    expect(wall.style.scalloped).toBeUndefined();
+    expect(fence.style.scalloped).toBeUndefined();
     // Unknown variants fall back to the kind's default; kinds without variants have none.
     expect(elementVariant("building", "future")?.id).toBe("building");
     expect(elementVariant("tree", undefined)).toBeNull();
